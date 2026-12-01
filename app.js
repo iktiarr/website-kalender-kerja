@@ -296,10 +296,7 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
       simpan();
     }
   }
-  function daftarSW() {
-    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
-    navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (r) { regSW = r; renderNotif(); }).catch(function () {});
-  }
+  function daftarSW() { /* PWA dinonaktifkan */ }
 
   // ================= toast =================
   function toast(pesan, aksi, fn, durasi) {
