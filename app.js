@@ -162,6 +162,7 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
   function hitungMinggu(a) { var n = 0; for (var i = 0; i < (tigaHari() ? 3 : 7); i++) n += instans(tambahHari(a, i)).length; return n; }
 
   function renderStrip() {
+    if (!$("#strip")) return;
     var a = awalMinggu(S.tgl), h = hariIni(), html = "";
     for (var i = 0; i < 7; i++) {
       var t = tambahHari(a, i), d = keTgl(t), l = instans(t), titik = "";
@@ -204,7 +205,6 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
           '<div class="blok-isi"><b>' + esc(x.t.judul) + "</b><span>" + info + "</span></div></div>" +
           '<span class="tarik" data-tarik aria-hidden="true"></span></div>';
       });
-      if (t === h && mk >= awal && mk <= akhir) html += '<div class="garis-kini" style="top:' + ((mk - awal) / (akhir - awal) * 100) + '%"><span>' + jamTampil(Math.floor(mk)) + "</span></div>";
       html += "</div>";
     });
     html += "</div>";
@@ -214,6 +214,7 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
   }
 
   function renderFokus() {
+    if (!$("#fokus")) return;
     var h = hariIni(), mk = menitKini(), l = instans(h, true);
     var sel = l.filter(function (x) { return x.selesai; }).length, n = l.length;
     var kini_ = l.filter(function (x) { return mk >= x.m && mk < x.a; })[0];
@@ -249,7 +250,8 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
       var n = instans(h, true).filter(function (x) { return x.t.kategori === k.id; }).length;
       return '<button type="button" class="leg" data-kat="' + k.id + '" aria-pressed="' + (D.pengaturan.sembunyi.indexOf(k.id) < 0) + '" style="--c:' + k.warna + '"><i></i><span>' + k.nama + "</span><em>" + n + " hari ini</em></button>";
     }).join("");
-    $("#legenda").innerHTML = html; $("#legenda-2").innerHTML = html;
+    $("#legenda").innerHTML = html;
+    if ($("#legenda-2")) $("#legenda-2").innerHTML = html;
     $("#pilih-kategori").innerHTML = KAT.map(function (k, i) { return '<label class="chip" style="--c:' + k.warna + '"><input type="radio" name="kategori" value="' + k.id + '"' + (i ? "" : " checked") + "><span><i></i>" + k.nama + "</span></label>"; }).join("");
   }
 
@@ -265,7 +267,8 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
     else if (s === "denied") html = '<div class="notif-baris" style="--c:var(--bahaya)"><i></i>Notifikasi diblokir</div><p>Izinkan lewat ikon gembok di sebelah alamat situs › Notifikasi › Izinkan. Sementara itu pengingat tampil di layar saat aplikasi terbuka.</p>';
     else if (s === "tidak") html = '<div class="notif-baris" style="--c:var(--k-istirahat)"><i></i>Browser tidak mendukung</div><p>Pengingat tampil sebagai kotak di layar saat aplikasi terbuka. Di iPhone: Bagikan › Tambah ke Layar Utama, lalu buka dari ikon.</p>';
     else html = '<div class="notif-baris" style="--c:var(--k-istirahat)"><i></i>Belum diizinkan</div><p>Izinkan agar HP/laptop berbunyi sebelum jadwal mulai.</p><button type="button" class="btn btn-utama btn-kecil" data-izin-notif data-bagian="utama"><svg><use href="#i-lonceng"/></svg>Izinkan notifikasi</button>';
-    $("#notif-status").innerHTML = html; $("#notif-status-2").innerHTML = html;
+    if ($("#notif-status")) $("#notif-status").innerHTML = html;
+    if ($("#notif-status-2")) $("#notif-status-2").innerHTML = html;
   }
   function mintaIzin() {
     if (!("Notification" in window)) { toast("Browser ini tidak mendukung notifikasi. Pengingat tampil di layar."); return; }
@@ -473,7 +476,8 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
   $("#btn-hari-ini").onclick = function () { keTanggal(hariIni()); };
   $("#btn-tambah").onclick = $("#fab").onclick = function () { bukaForm(null, {}); };
   $("#btn-atur").onclick = $("#btn-atur-hp").onclick = function () { bukaDialog($("#dlg-atur")); };
-  $("#btn-ics-semua").onclick = function () { ekspor("ics"); };
+  if ($("#btn-ics-semua")) $("#btn-ics-semua").onclick = function () { ekspor("ics"); };
+  if ($("#btn-reset-panel")) $("#btn-reset-panel").onclick = function () { D.tugas = contoh(); simpan(); render(); toast("Jadwal contoh dimuat ulang."); };
 
   // geser kiri/kanan di HP untuk ganti hari
   (function () {
@@ -634,7 +638,8 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
     if (simpanPilihan && !DEMO) try { localStorage.setItem("kk_mode", m); } catch (e) {}
   }
   function gantiMode() { setMode(document.documentElement.getAttribute("data-mode") === "gelap" ? "terang" : "gelap", true); }
-  $("#btn-mode").onclick = $("#btn-mode-hp").onclick = gantiMode;
+  if ($("#btn-mode-panel")) $("#btn-mode-panel").onclick = gantiMode;
+  if ($("#btn-mode-hp")) $("#btn-mode-hp").onclick = gantiMode;
   function muatFont(nama) {
     var fam = String(nama).split(",")[0].replace(/["']/g, "").trim(); if (FONT_OK.indexOf(fam) < 0) return;
     var el = $("#font-link"), href = "https://fonts.googleapis.com/css2?family=" + fam.replace(/ /g, "+") + ":wght@400;500;600;700;800&display=swap";
@@ -710,6 +715,53 @@ window.KONFIG = window.KONFIG || { logo: "img/logo.svg", profil: "img/profil.svg
   var utamaAwal = getComputedStyle(document.documentElement).getPropertyValue("--tema-utama").trim();
   if (utamaAwal) document.documentElement.style.setProperty("--tema-utama-teks", teksKontras(utamaAwal));
   $("#atur-awal").value = D.pengaturan.jamAwal; $("#atur-akhir").value = D.pengaturan.jamAkhir;
+  /* Custom dropdown (.dd) */
+  function tutupSemuaDD(k) { document.querySelectorAll(".dd-menu.buka").forEach(function (m) { if (m === k) return; m.classList.remove("buka"); if (m._btn) m._btn.setAttribute("aria-expanded", "false"); }); }
+  document.addEventListener("click", function (e) { if (!e.target.closest(".dd") && !e.target.closest(".dd-menu")) tutupSemuaDD(); });
+  window.addEventListener("resize", function () { tutupSemuaDD(); });
+  function pasangDropdown() {
+    document.querySelectorAll("select:not(.dd-asli)").forEach(function (sel) {
+      if (sel.closest(".dd")) return;
+      sel.classList.add("dd-asli");
+      var wrap = document.createElement("div"); wrap.className = "dd";
+      sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-btn";
+      btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+      var lbl = document.createElement("span"); lbl.className = "dd-label";
+      var arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("viewBox", "0 0 24 24"); arrow.setAttribute("class", "dd-panah");
+      arrow.innerHTML = '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+      btn.appendChild(lbl); btn.appendChild(arrow); wrap.appendChild(btn);
+      var menu = document.createElement("div"); menu.className = "dd-menu"; menu.setAttribute("role", "listbox");
+      menu._btn = btn; (sel.closest("dialog") || document.body).appendChild(menu);
+      function sinkron() {
+        var opt = sel.options[sel.selectedIndex];
+        lbl.textContent = opt ? opt.textContent : "—";
+        menu.innerHTML = "";
+        for (var i = 0; i < sel.options.length; i++) {
+          (function (o, idx) {
+            var it = document.createElement("button"); it.type = "button"; it.className = "dd-item";
+            it.setAttribute("role", "option"); it.setAttribute("aria-selected", idx === sel.selectedIndex ? "true" : "false");
+            it.textContent = o.textContent;
+            it.onclick = function () { sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); sinkron(); tutupSemuaDD(); btn.focus(); };
+            menu.appendChild(it);
+          })(sel.options[i], i);
+        }
+      }
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var b = !menu.classList.contains("buka");
+        tutupSemuaDD(b ? menu : null);
+        if (b) { sinkron(); var r = btn.getBoundingClientRect(); menu.style.left = r.left + "px"; menu.style.width = Math.max(r.width, 160) + "px"; menu.style.top = (r.bottom + 4) + "px"; menu.classList.add("buka"); btn.setAttribute("aria-expanded", "true"); }
+        else { menu.classList.remove("buka"); btn.setAttribute("aria-expanded", "false"); }
+      };
+      sel.addEventListener("change", sinkron);
+      sel._sinkronDD = sinkron;
+      sinkron();
+    });
+  }
+  pasangDropdown();
+  $$("dialog").forEach(function (d) { new MutationObserver(function () { if (d.open) document.querySelectorAll("select.dd-asli").forEach(function (s) { if (s._sinkronDD) s._sinkronDD(); }); }).observe(d, { attributes: true, attributeFilter: ["open"] }); });
   render();
   requestAnimationFrame(gulirKeKini);
   function ukurKepala() { document.documentElement.style.setProperty("--kepala-h", $(".kepala").offsetHeight + "px"); }

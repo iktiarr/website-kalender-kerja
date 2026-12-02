@@ -3,7 +3,6 @@
 <html lang="id" data-mode="terang">
 <head>
 <script src="tema.js"></script>
-<link rel="stylesheet" href="tema.css">
 <script>
   (function () {
     var m = (window.TEMA && window.TEMA.mode) || "terang";
@@ -16,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalender Kerja Harian</title>
 <meta name="description" content="Jadwal kerja harian berjam: blok berwarna, tampilan minggu, pengingat notifikasi, ekspor ke Google/Apple Calendar.">
-<meta name="theme-color" content="#c83d31">
+<meta name="theme-color" content="#2563eb">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,27 +48,21 @@
   <aside class="samping" data-bagian="nav" aria-label="Ringkasan hari">
     <div class="merek">
       <span class="logo" data-bagian="utama" aria-hidden="true"><img id="logo-img" alt="" hidden><b id="logo-inisial"></b></span>
-      <span class="merek-teks"><b data-tema-nama>Toko Sinar Jaya</b><small>Kalender Kerja Harian</small></span>
+      <span class="merek-teks"><b data-tema-nama>Agenda Kerja Pro</b><small>Kalender Kerja Harian</small></span>
       <img class="avatar" id="avatar-img" alt="Foto profil" hidden>
       <button class="ikon-btn hp-saja" id="btn-mode-hp" type="button" aria-label="Ganti mode terang/gelap"><svg class="ik-bulan"><use href="#i-bulan"/></svg><svg class="ik-matahari"><use href="#i-matahari"/></svg></button>
       <button class="ikon-btn hp-saja" id="btn-atur-hp" type="button" aria-label="Pengaturan & data"><svg><use href="#i-atur"/></svg></button>
     </div>
-
-    <section class="fokus" id="fokus" data-bagian="panel" aria-labelledby="fokus-judul" aria-live="polite"></section>
 
     <section class="seksi lap-saja" aria-labelledby="leg-judul">
       <h2 class="seksi-judul" id="leg-judul">Kategori</h2>
       <div class="legenda" id="legenda" role="group" aria-label="Tampilkan kategori"></div>
     </section>
 
-    <section class="seksi lap-saja" aria-labelledby="notif-judul">
-      <h2 class="seksi-judul" id="notif-judul">Pengingat</h2>
-      <div id="notif-status" class="notif-status"></div>
-    </section>
-
     <div class="samping-kaki lap-saja">
-      <button class="btn btn-garis" id="btn-ics-semua" type="button"><svg><use href="#i-kal"/></svg>Ekspor semua ke kalender (.ics)</button>
-      <button class="btn btn-teks" id="btn-atur" type="button"><svg><use href="#i-atur"/></svg>Pengaturan & data</button>
+      <button class="samping-ikon-btn" id="btn-mode-panel" type="button" title="Ganti tema terang/gelap" aria-label="Ganti tema terang/gelap"><svg class="ik-bulan"><use href="#i-bulan"/></svg><svg class="ik-matahari"><use href="#i-matahari"/></svg></button>
+      <button class="samping-ikon-btn" id="btn-reset-panel" type="button" title="Reset jadwal contoh" aria-label="Reset jadwal contoh"><svg><use href="#i-ulang"/></svg></button>
+      <button class="samping-ikon-btn" id="btn-atur" type="button" title="Pengaturan &amp; data" aria-label="Pengaturan &amp; data"><svg><use href="#i-atur"/></svg></button>
     </div>
   </aside>
 
@@ -90,14 +83,19 @@
             <button class="btn btn-garis btn-kecil" id="btn-hari-ini" type="button">Hari ini</button>
             <button class="ikon-btn" id="btn-maju" type="button" aria-label="Berikutnya"><svg><use href="#i-kanan"/></svg></button>
           </div>
-          <button class="ikon-btn lap-saja" id="btn-mode" type="button" aria-label="Ganti mode terang/gelap"><svg class="ik-bulan"><use href="#i-bulan"/></svg><svg class="ik-matahari"><use href="#i-matahari"/></svg></button>
           <button class="btn btn-utama lap-saja" id="btn-tambah" type="button" data-bagian="utama"><svg><use href="#i-plus"/></svg>Tambah jadwal</button>
         </div>
       </div>
-      <div class="strip" id="strip" role="tablist" aria-label="Pilih hari dalam minggu"></div>
     </header>
 
     <div class="kanvas" id="kanvas" tabindex="-1"></div>
+    <footer class="kredit-maliki">
+      <div>
+        <span><strong>&copy; 2026</strong> Dikembangkan oleh <a href="https://me.iktiarramadani.my.id" target="_blank" rel="noopener">Iktiar Ramadani</a></span>
+        <span aria-hidden="true"></span>
+        <span>Dibuat oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener">@malikisaputra</a></span>
+      </div>
+    </footer>
   </main>
 </div>
 
@@ -178,37 +176,32 @@
       <h2 id="atur-judul" class="serif">Pengaturan & data</h2>
       <button class="ikon-btn" type="button" data-tutup aria-label="Tutup"><svg><use href="#i-x"/></svg></button>
     </div>
-    <div class="dlg-isi">
+    <div class="dlg-isi dlg-atur-isi">
       <h3 class="seksi-judul">Foto profil</h3>
       <div class="profil-baris">
         <img class="avatar avatar-besar" id="avatar-pratinjau" alt="Pratinjau foto profil">
-        <label class="btn btn-garis" for="unggah-profil"><svg><use href="#i-ulang"/></svg>Ganti foto</label>
+        <label class="btn btn-garis btn-kecil" for="unggah-profil"><svg><use href="#i-ulang"/></svg>Ganti foto</label>
         <input id="unggah-profil" type="file" accept="image/*" class="sr">
-        <button class="btn btn-teks" type="button" id="hapus-profil">Pakai bawaan</button>
+        <button class="btn btn-teks btn-kecil" type="button" id="hapus-profil">Pakai bawaan</button>
       </div>
       <h3 class="seksi-judul">Jam kerja di garis waktu</h3>
       <div class="baris-2">
         <label class="field"><span>Mulai dari jam</span><select id="atur-awal"></select></label>
         <label class="field"><span>Sampai jam</span><select id="atur-akhir"></select></label>
       </div>
-      <h3 class="seksi-judul">Pengingat</h3>
-      <div id="notif-status-2" class="notif-status"></div>
-      <h3 class="seksi-judul">Kategori</h3>
-      <div class="legenda" id="legenda-2" role="group" aria-label="Tampilkan kategori"></div>
-      <h3 class="seksi-judul">Ekspor & cadangan</h3>
+      <h3 class="seksi-judul">Ekspor &amp; cadangan</h3>
       <div class="grid-tombol">
-        <button class="btn btn-garis" type="button" data-ekspor="ics"><svg><use href="#i-kal"/></svg>Semua ke kalender (.ics)</button>
-        <button class="btn btn-garis" type="button" data-ekspor="csv"><svg><use href="#i-unduh"/></svg>Tabel CSV (Excel/Sheets)</button>
-        <button class="btn btn-garis" type="button" data-ekspor="json"><svg><use href="#i-unduh"/></svg>Backup JSON</button>
-        <label class="btn btn-garis" for="impor-json"><svg><use href="#i-ulang"/></svg>Pulihkan dari backup</label>
+        <button class="btn btn-garis btn-kecil" type="button" data-ekspor="ics"><svg><use href="#i-kal"/></svg>Kalender (.ics)</button>
+        <button class="btn btn-garis btn-kecil" type="button" data-ekspor="csv"><svg><use href="#i-unduh"/></svg>Tabel CSV</button>
+        <button class="btn btn-garis btn-kecil" type="button" data-ekspor="json"><svg><use href="#i-unduh"/></svg>Backup JSON</button>
+        <label class="btn btn-garis btn-kecil" for="impor-json"><svg><use href="#i-ulang"/></svg>Pulihkan JSON</label>
         <input id="impor-json" type="file" accept="application/json,.json" class="sr">
       </div>
       <h3 class="seksi-judul">Data</h3>
       <div class="grid-tombol">
-        <button class="btn btn-garis" type="button" id="btn-hapus-contoh">Hapus jadwal contoh</button>
-        <button class="btn btn-bahaya-teks" type="button" id="btn-hapus-semua">Kosongkan semua jadwal</button>
+        <button class="btn btn-garis btn-kecil" type="button" id="btn-hapus-contoh">Hapus jadwal contoh</button>
+        <button class="btn btn-bahaya-teks btn-kecil" type="button" id="btn-hapus-semua">Kosongkan semua jadwal</button>
       </div>
-      <p class="kecil redup">Data tersimpan di browser perangkat ini saja. Pindah HP? Pakai Backup JSON lalu Pulihkan di perangkat baru.</p>
     </div>
   </div>
 </dialog>
@@ -216,7 +209,6 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="app.js"></script>
-  <p class="kredit-maliki" style="margin:24px auto 112px;padding:0 16px;text-align:center;font:12px/1.5 system-ui,sans-serif;opacity:.7">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" style="color:inherit">@malikisaputra</a></p>
 <!-- Pop-up Prototipe Standar (Universal) -->
 <style>
   #protoOverlay[hidden] { display: none !important; }
